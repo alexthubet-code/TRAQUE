@@ -1,0 +1,30 @@
+{
+  "name": "traque",
+  "private": true,
+  "engines": { "node": ">=24.12.0 <25" },
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "vite build client --outDir ../dist --emptyOutDir",
+    "dev": "npm run build && node --env-file=.env server/main.ts",
+    "start": "node --env-file-if-exists=.env server/main.ts",
+    "dev:https": "npm run dev -- --https",
+    "simulate": "node simulator/run.ts",
+    "test": "node --test tests/*.test.ts",
+    "test:e2e": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@rolldown/pluginutils": "^1.1.0",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^24.19.2",
+    "playwright": "^1.65.0",
+    "prettier": "^3.10.3",
+    "rolldown": "^1.2.19",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8"
+  }
+}
